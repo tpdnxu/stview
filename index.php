@@ -21,6 +21,7 @@ try {
 
     <div id="search-wrapper">
         <div id="search-box">
+            <button id="add-btn" onclick="openAddModal()" title="新增修車廠" style="background:none; border:none; color:#1a73e8; font-size:24px; cursor:pointer; padding:0 10px; line-height:1;">+</button>
             <input type="text" id="shop-search" placeholder="選擇或輸入修車廠..." autocomplete="off">
             <div class="dropdown-arrow" id="arrow">▼</div>
             <button id="search-btn">顯示</button>
@@ -49,7 +50,7 @@ try {
             </div>
             <div style="display:flex; justify-content:flex-end; gap:10px;">
                 <button onclick="closeEditModal()" style="padding:8px 15px; border:none; background:#eee; border-radius:5px; cursor:pointer;">取消</button>
-                <button onclick="submitEdit()" style="padding:8px 15px; border:none; background:#1a73e8; color:white; border-radius:5px; cursor:pointer;">儲存變更</button>
+                <button onclick="submitData()" style="padding:8px 15px; border:none; background:#1a73e8; color:white; border-radius:5px; cursor:pointer;">儲存變更</button>
             </div>
         </div>
     </div>    
@@ -208,8 +209,19 @@ try {
             document.getElementById('edit-name').value = item.name;
             document.getElementById('edit-address').value = item.address;
             document.getElementById('edit-url').value = item.embed || "";
-            document.getElementById('edit-modal').style.display = 'flex';
+            document.querySelector('#edit-modal h3').textContent = "編輯修車廠資訊";
+            document.getElementById('edit-modal').style.display = 'flex';            
         }
+
+        // 開啟「新增」模式的彈窗
+        function openAddModal() {
+            document.getElementById('edit-id').value = ""; // 清空 ID 表示新增
+            document.getElementById('edit-name').value = "";
+            document.getElementById('edit-address').value = "";
+            document.getElementById('edit-url').value = "";
+            document.querySelector('#edit-modal h3').textContent = "新增修車廠資訊";
+            document.getElementById('edit-modal').style.display = 'flex';
+        }        
 
         function closeEditModal() {
             document.getElementById('edit-modal').style.display = 'none';
@@ -234,6 +246,35 @@ try {
                 if (res.status === 'success') {
                     alert('修改成功！');
                     location.reload(); // 簡單的做法是重整頁面同步資料
+                } else {
+                    alert('錯誤：' + res.message);
+                }
+            });
+        }    
+        
+        // 修改 submitEdit 函數，使其支援新增與更新
+        function submitData() {
+            const id = document.getElementById('edit-id').value;
+            const data = {
+                name: document.getElementById('edit-name').value,
+                address: document.getElementById('edit-address').value,
+                embed: document.getElementById('edit-url').value
+            };
+
+            // 根據是否有 ID 決定呼叫哪個 API
+            const apiUrl = id ? 'update.php' : 'addshop.php';
+            if(id) data.id = id;
+
+            fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(r => r.json())
+            .then(res => {
+                if (res.status === 'success') {
+                    alert(id ? '修改成功！' : '新增成功！');
+                    location.reload();
                 } else {
                     alert('錯誤：' + res.message);
                 }
