@@ -21,7 +21,7 @@ try {
 
     <div id="search-wrapper">
         <div id="search-box">
-            <button id="add-btn" onclick="openAddModal()" title="新增修車廠" style="background:none; border:none; color:#1a73e8; font-size:24px; cursor:pointer; padding:0 10px; line-height:1;">+</button>
+            <button id="add-btn" onclick="openAddModal()" title="新增修車廠" style="background:none; border:none; color:#1a73e8; font-size:24px; cursor:pointer; padding:0 10px; line-height:1.1;">+</button>
             <input type="text" id="shop-search" placeholder="選擇或輸入修車廠..." autocomplete="off">
             <div class="dropdown-arrow" id="arrow">▼</div>
             <button id="search-btn">顯示</button>

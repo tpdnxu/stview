@@ -37,6 +37,7 @@ body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; font-family:
 #shop-search {
     flex: 1; border: none; background: transparent;
     padding: 10px 15px; font-size: 15px; outline: none;
+    line-height: 1.1;
 }
 
 /* 自定義倒三角 */
@@ -46,6 +47,7 @@ body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; font-family:
     color: #999;
     transition: 0.3s;
     user-select: none;
+    line-height: 1.1;
 }
 .dropdown-arrow:hover { color: #333; }
 
