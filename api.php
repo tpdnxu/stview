@@ -11,11 +11,11 @@ try {
 
     if ($area !== '') {
         // 如果有指定地區，使用 LIKE 搜尋地址欄位
-        $stmt = $pdo->prepare("SELECT id, name, address FROM autoshops WHERE address LIKE :area ORDER BY name ASC");
+        $stmt = $pdo->prepare("SELECT id, name, address FROM autoshops WHERE address LIKE :area ORDER BY id ASC");
         $stmt->execute(['area' => "%$area%"]);
     } else {
         // 如果沒指定，就列出全部
-        $stmt = $pdo->query("SELECT id, name, address FROM autoshops ORDER BY name ASC");
+        $stmt = $pdo->query("SELECT id, name, address FROM autoshops ORDER BY id ASC");
     }
 
     $data = $stmt->fetchAll(PDO::FETCH_ASSOC);

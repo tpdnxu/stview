@@ -21,7 +21,7 @@ try {
     // 2. 讀取檔案
     $lines = file($txt_file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
     
-    $sql = "INSERT INTO autoshops (name, address, map) VALUES (:name, :address, :map)";
+    $sql = "INSERT INTO autoshops (name, address) VALUES (:name, :address)";
     $stmt = $pdo->prepare($sql);
 
     $pdo->beginTransaction();
@@ -33,13 +33,11 @@ try {
         
         $name = trim($parts[0] ?? '');
         $address = trim($parts[1] ?? '');
-        $map = trim($parts[2] ?? '');
 
         if ($name) {
             $stmt->execute([
                 ':name'    => $name,
-                ':address' => $address,
-                ':map'     => $map
+                ':address' => $address
             ]);
             $count++;
         }
