@@ -6,7 +6,7 @@ function renderMenuxxx(filter = '') {
     const filtered = shops.filter(item => {
         const nameStr = (typeof item === 'object' && item !== null) ? (item.name || "") : String(item);
         const addrStr = (typeof item === 'object' && item !== null) ? (item.address || "") : "";
-        // 只要名稱「或」住址其中之一包含關鍵字，就回傳 true
+        // 只要名稱或住址其中之一包含關鍵字，就回傳 true
         return nameStr.toLowerCase().includes(searchKey) || addrStr.toLowerCase().includes(searchKey);
     });
     
@@ -71,6 +71,14 @@ function renderMenu(filter = '') {
             <div style="display:flex; align-items:center; flex-shrink:0;">
                 <span style="font-weight:bold; color:#333;">${item.name}</span>
                 <span class="edit-icon" style="margin-left:8px; color:#1a73e8; font-size:14px; opacity:0.6; transition:0.2s;" title="編輯">✎</span>
+                <span class="delete-icon" style="display:inline-flex; align-items:center; justify-content:center; width:16px; height:16px; color:#f00; opacity:0.6; cursor:pointer; transition:0.2s;padding:0 0 0 4px;" title="刪除">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        <line x1="10" y1="11" x2="10" y2="17"></line>
+                        <line x1="14" y1="11" x2="14" y2="17"></line>
+                    </svg>
+                </span>
             </div>
             <span style="color:#999; font-size:12px; margin-left:auto; padding-left:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
                 ${item.address || ''}
@@ -83,10 +91,23 @@ function renderMenu(filter = '') {
             e.stopPropagation();
             openEditModal(item);
         };
+
+        // 綁定垃圾桶點擊事件 (同樣要停止冒泡)
+        const trash = li.querySelector('.delete-icon');
+        trash.onclick = (e) => {
+            e.stopPropagation();
+            deleteShopData(item.id, item.name);
+        };        
         
         // 懸停效果
-        pen.onmouseover = () => pen.style.opacity = "1";
-        pen.onmouseout = () => pen.style.opacity = "0.6";
+        // pen.onmouseover = () => pen.style.opacity = "1";
+        // pen.onmouseout = () => pen.style.opacity = "0.6";
+
+        // 幫兩個圖示都加上滑鼠懸停變亮的效果
+        [pen, trash].forEach(icon => {
+            icon.onmouseover = () => icon.style.opacity = "1";
+            icon.onmouseout = () => icon.style.opacity = "0.6";
+        });        
 
         menu.appendChild(li);
     });
@@ -239,4 +260,33 @@ function openSearchBox() {
 
     // 2. 還原搜尋框的顯示（根據原本 RWD 佈局，使用 flex）
     searchBox.style.display = 'flex';
+}
+
+function deleteShopData(shopId, shopName) {
+    // 跳出確認視窗，使用者按「確定」才繼續
+    if (!confirm(`確定要刪除「${shopName}」嗎？此動作將無法復原。`)) {
+        return;
+    }
+
+    // 發送 POST 請求給刪除 API
+    fetch('delete_shop.php', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ id: shopId })
+    })
+    .then(response => response.json())
+    .then(res => {
+        if (res.status === 'success') {
+            alert('資料已成功刪除！');
+            location.reload(); // 重新整理頁面以同步最新資料
+        } else {
+            alert('刪除失敗：' + res.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('連線失敗，請檢查網路或 API 檔案。');
+    });
 }
