@@ -1,6 +1,7 @@
 function renderMenu(filter = '') {
     menu.innerHTML = '';
     const searchKey = filter.toLowerCase(); // 統一轉小寫以利搜尋
+    currentFocusIndex = -1; // 每次輸入新關鍵字，都要重設鍵盤位置
 
     const filtered = shops.filter(item => {
         const nameStr = String(item.name || "");
@@ -17,6 +18,13 @@ function renderMenu(filter = '') {
             input.value = item.name;
             closeMenu();
         };
+
+        li.onmouseover = (e) => {
+            // 讓滑鼠碰到的那一筆自動變成鍵盤當前的索引
+            const allLis = Array.from(menu.getElementsByTagName('li'));
+            currentFocusIndex = allLis.indexOf(li);
+            setActiveItem(allLis);
+        };        
 
         li.innerHTML = `
             <div style="display:flex; align-items:center; flex-shrink:0;">
@@ -78,6 +86,7 @@ function openMenu() {
 function closeMenu() {
     menu.style.display = 'none';
     box.classList.remove('open');
+    currentFocusIndex = -1; // 選單關閉時也清空位置
 }
 
 // 點擊事件

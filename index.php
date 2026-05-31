@@ -62,6 +62,70 @@
         const btn = document.getElementById('search-btn');
         const menu = document.getElementById('custom-menu');
         const input = document.getElementById('shop-search');
+
+        // 紀錄目前鍵盤選中的項目索引 (-1 代表沒有選中任何項目)
+        let currentFocusIndex = -1;
+
+        // 修改你原本的搜尋框輸入事件（以監聽鍵盤按鍵）
+        const shopSearchInput = document.getElementById('shop-search');
+
+        shopSearchInput.addEventListener('keydown', function(e) {
+            const menu = document.getElementById('custom-menu');
+            // 確保下拉選單目前是顯示的，才執行鍵盤選擇
+            if (!menu || menu.style.display === 'none') return;
+
+            const listItems = menu.getElementsByTagName('li');
+            if (listItems.length === 0) return;
+
+            if (e.key === 'ArrowDown') {
+                // --- 按下【下鍵】 ---
+                e.preventDefault(); // 防止游標跑到文字最後面
+                currentFocusIndex++;
+                if (currentFocusIndex >= listItems.length) currentFocusIndex = 0; // 繞回第一個
+                setActiveItem(listItems);
+                
+            } else if (e.key === 'ArrowUp') {
+                // --- 按下【上鍵】 ---
+                e.preventDefault(); // 防止游標跑到文字最前面
+                currentFocusIndex--;
+                if (currentFocusIndex < 0) currentFocusIndex = listItems.length - 1; // 繞回最後一個
+                setActiveItem(listItems);
+                
+            } else if (e.key === 'Enter') {
+                // --- 按下【Enter 鍵】 ---
+                if (currentFocusIndex > -1 && listItems[currentFocusIndex]) {
+                    e.preventDefault(); // 防止觸發表單預設送出行為
+                    // 模擬點擊該項目
+                    listItems[currentFocusIndex].click();
+                }
+            }
+        });
+
+        /**
+         * 核心輔助函數：更新所有項目的 class，並讓滾動條跟隨
+         */
+        function setActiveItem(items) {
+            if (!items) return;
+            
+            // 1. 先清除所有項目舊的 selected 狀態
+            for (let i = 0; i < items.length; i++) {
+                items[i].classList.remove('selected');
+            }
+            
+            // 2. 幫目前選中的項目加上高亮 class
+            if (currentFocusIndex > -1 && items[currentFocusIndex]) {
+                const activeItem = items[currentFocusIndex];
+                activeItem.classList.add('selected');
+                
+                // 💡 自動調整選單滾動條位置，確保選中的項目永遠在可視範圍內
+                const menu = document.getElementById('custom-menu');
+                if (activeItem.offsetTop + activeItem.clientHeight > menu.scrollTop + menu.clientHeight) {
+                    menu.scrollTop = activeItem.offsetTop + activeItem.clientHeight - menu.clientHeight;
+                } else if (activeItem.offsetTop < menu.scrollTop) {
+                    menu.scrollTop = activeItem.offsetTop;
+                }
+            }
+        }        
     </script>
     <script src="./script.js"></script>
 </body>
