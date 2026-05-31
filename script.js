@@ -1,55 +1,6 @@
-function renderMenuxxx(filter = '') {
-    menu.innerHTML = '';
-    const searchKey = filter.toLowerCase(); // 統一轉小寫以利搜尋
-    
-    // 修正後的過濾邏輯
-    const filtered = shops.filter(item => {
-        const nameStr = (typeof item === 'object' && item !== null) ? (item.name || "") : String(item);
-        const addrStr = (typeof item === 'object' && item !== null) ? (item.address || "") : "";
-        // 只要名稱或住址其中之一包含關鍵字，就回傳 true
-        return nameStr.toLowerCase().includes(searchKey) || addrStr.toLowerCase().includes(searchKey);
-    });
-    
-    if (filtered.length > 0) {
-        // 修改後的 renderMenu 函數內部邏輯
-        filtered.forEach(item => {
-            // 確保處理物件或字串格式 (防呆)
-            const name = (typeof item === 'object' && item !== null) ? item.name : item;
-            const address = (typeof item === 'object' && item !== null) ? item.address : item;
-            
-            const li = document.createElement('li');
-            // li.textContent = name;
-            li.innerHTML = `
-                <strong style="color: #333;">${name}</strong>
-                <small style="color: #999; font-size: 13px; float:right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${address}</small>
-            `;
-            
-            li.onclick = (e) => {
-                e.stopPropagation(); // 防止事件冒泡
-                
-                // 1. 只將名稱填入輸入框
-                input.value = name;
-                
-                // 2. 關閉選單
-                closeMenu();
-                
-                // 3. (移除原本在這裡的 loadData 調用)
-                // 這樣使用者就必須點擊「搜尋」按鈕或按 Enter 才會看到街景
-            };
-            menu.appendChild(li);
-        });
-    } else {
-        const li = document.createElement('li');
-        li.textContent = '找不到匹配項目';
-        li.className = 'no-result'; // 可以加個樣式
-        li.style.color = '#ccc';
-        menu.appendChild(li);
-    }
-}
-
 function renderMenu(filter = '') {
     menu.innerHTML = '';
-    const searchKey = filter.toLowerCase();
+    const searchKey = filter.toLowerCase(); // 統一轉小寫以利搜尋
 
     const filtered = shops.filter(item => {
         const nameStr = String(item.name || "");
@@ -71,7 +22,7 @@ function renderMenu(filter = '') {
             <div style="display:flex; align-items:center; flex-shrink:0;">
                 <span style="font-weight:bold; color:#333;">${item.name}</span>
                 <span class="edit-icon" style="margin-left:8px; color:#1a73e8; font-size:14px; opacity:0.6; transition:0.2s;" title="編輯">✎</span>
-                <span class="delete-icon" style="display:inline-flex; align-items:center; justify-content:center; width:16px; height:16px; color:#f00; opacity:0.6; cursor:pointer; transition:0.2s;padding:0 0 0 4px;" title="刪除">
+                <span class="delete-icon" style="display:inline-flex; align-items:center; justify-content:center; width:16px; height:16px; color:#f00; opacity:0.6; cursor:pointer; transition:0.2s;padding:0 0 0 4px; display:none;" title="刪除">
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <polyline points="3 6 5 6 21 6"></polyline>
                         <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
