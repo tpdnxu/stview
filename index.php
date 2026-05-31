@@ -16,7 +16,7 @@
             <button id="toggle-search-open" onclick="openSearchBox()" title="開啟搜尋欄" style="display: none; position: fixed; top: 15px; right: 15px; z-index: 1000; background: none; border: none; width: 45px; height: 45px; border-radius: 50%; font-size: 30px; color: #1a73e8; cursor: pointer; justify-content: center; align-items: center;">🔍</button>
 
             <div id="search-box">
-                <button id="toggle-search-close" onclick="closeSearchBox()" title="隱藏搜尋欄" style="background:none; border:none; color:#d93025; font-size:14px; font-weight:bold; cursor:pointer; padding:0 0 0 10px; user-select:none; transition:0.2s; flex-shrink:0;line-height:1">✕</button>
+                <button id="toggle-search-close" onclick="closeSearchBox()" title="隱藏搜尋欄" style="background:none; border:none; color:#d93025; font-size:13px; font-weight:bold; cursor:pointer; padding:0 0 0 10px; user-select:none; transition:0.2s; flex-shrink:0;line-height:1">✕</button>
                 
                 <button id="add-btn" onclick="openAddModal()" title="新增修車廠" style="background:none; border:none; color:#1a73e8; font-size:24px; cursor:pointer; padding:0 10px; line-height:1; flex-shrink:0;">+</button>
                 

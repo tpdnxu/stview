@@ -6,7 +6,7 @@ body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; font-family:
     top: 25px;
     right: 25px;
     z-index: 2000;
-    width: 400px;
+    width: 380px;
 }
 
 /* 模擬搜尋框主體 */
@@ -103,8 +103,8 @@ body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; font-family:
 }
 
 /* 手機版 RWD 微調 */
-@media (max-width: 768px) {
+/* @media (max-width: 768px) {
     #search-box {
         width: 92%;
     }
-}
+} */
