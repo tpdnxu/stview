@@ -22,7 +22,7 @@
                 
                 <input type="text" id="shop-search" placeholder="選擇或輸入修車廠..." autocomplete="off">
                 <div class="dropdown-arrow" id="arrow">▼</div>
-                <button id="search-btn">顯示</button>
+                <button id="search-btn"></button>
             </div>
         </div>
 

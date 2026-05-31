@@ -1,3 +1,5 @@
+@charset "UTF-8";
+
 body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; font-family: "Segoe UI", sans-serif; background: #f0f2f5; }
 
 /* 搜尋組件容器 */
@@ -52,10 +54,17 @@ body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; font-family:
 .dropdown-arrow:hover { color: #333; }
 
 /* 搜尋按鈕 */
-#search-btn {
+/* #search-btn {
     background: #1a73e8; color: white; border: none;
     padding: 8px 18px; border-radius: 20px;
     font-size: 14px; font-weight: 600; cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+} */
+
+#search-btn {
+    border: none;
 }
 
 /* 自定義下拉選項清單 */
