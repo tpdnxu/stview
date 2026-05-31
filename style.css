@@ -6,7 +6,7 @@ body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; font-family:
     top: 25px;
     right: 25px;
     z-index: 2000;
-    width: 380px;
+    width: 400px;
 }
 
 /* 模擬搜尋框主體 */
@@ -89,3 +89,40 @@ body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; font-family:
 /* 街景與佔位 */
 #view-container { width: 100%; height: 100vh; border: none; display: none; }
 #placeholder { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #666; }
+
+/* 搜尋外框預設樣式 */
+/* #search-box {
+    display: flex;
+    align-items: center;
+    width: 80%;
+    max-width: 640px;
+    margin: 20px auto;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 30px;
+    padding: 6px 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: all 0.2s ease;
+} */
+
+/* ✕ 符號滑鼠懸停效果 */
+#toggle-search-close:hover {
+    color: #d93025 !important; /* 懸停時變紅，提示關閉 */
+    transform: scale(1.15);
+}
+
+/* 🔍 放大鏡按鈕懸停效果 */
+#toggle-search-open:hover {
+    /* background-color: #f8f9fa; */
+    transform: scale(1.05);
+    transition: 0.2s;
+}
+
+/* 手機版 RWD 微調 */
+@media (max-width: 768px) {
+    #search-box {
+        width: 92%;
+        /* 如果你使用了之前建議的固定置頂或側邊欄，
+           請確保當 closeSearchBox() 執行 display: none 時，它會完全消失 */
+    }
+}

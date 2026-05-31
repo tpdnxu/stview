@@ -21,17 +21,25 @@ try {
 <body>
 
     <div id="search-wrapper">
-        <div id="search-box">
-            <button id="add-btn" onclick="openAddModal()" title="新增修車廠" style="background:none; border:none; color:#1a73e8; font-size:24px; cursor:pointer; padding:0 10px; line-height:1.1;">+</button>
-            <input type="text" id="shop-search" placeholder="選擇或輸入修車廠..." autocomplete="off">
-            <div class="dropdown-arrow" id="arrow">▼</div>
-            <button id="search-btn">顯示</button>
+        <div class="top-control-wrapper">
+            <button id="toggle-search-open" onclick="openSearchBox()" title="開啟搜尋欄" style="display: none; position: fixed; top: 15px; right: 15px; z-index: 1000; background: none; border: none; width: 45px; height: 45px; border-radius: 50%; font-size: 30px; color: #1a73e8; cursor: pointer; justify-content: center; align-items: center;">🔍</button>
+
+            <div id="search-box">
+                <button id="toggle-search-close" onclick="closeSearchBox()" title="隱藏搜尋欄" style="background:none; border:none; color:#d93025; font-size:14px; font-weight:bold; cursor:pointer; padding:0 0 0 10px; user-select:none; transition:0.2s; flex-shrink:0;line-height:1">✕</button>
+                
+                <button id="add-btn" onclick="openAddModal()" title="新增修車廠" style="background:none; border:none; color:#1a73e8; font-size:24px; cursor:pointer; padding:0 10px; line-height:1; flex-shrink:0;">+</button>
+                
+                <input type="text" id="shop-search" placeholder="選擇或輸入修車廠..." autocomplete="off">
+                <div class="dropdown-arrow" id="arrow">▼</div>
+                <button id="search-btn">顯示</button>
+            </div>
         </div>
+
         <ul id="custom-menu"></ul>
     </div>
 
     <div id="placeholder">請選擇上方修車廠以顯示街景</div>
-    <iframe id="view-container" allowfullscreen></iframe>
+    <iframe id="view-container" allowfullscreen></iframe>    
 
     <div id="edit-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:3000; align-items:center; justify-content:center;">
         <div style="background:white; padding:25px; border-radius:15px; width:90%; max-width:400px; box-shadow:0 10px 25px rgba(0,0,0,0.3);">
@@ -281,6 +289,32 @@ try {
                 }
             });
         }        
+
+        // 執行「隱藏搜尋框」：搜尋框完全消失，右上角浮現放大鏡
+        function closeSearchBox() {
+            const searchBox = document.getElementById('search-box');
+            const openBtn = document.getElementById('toggle-search-open');
+            const menu = document.getElementById('custom-menu');
+
+            // 1. 徹底隱藏整個搜尋框與下拉選單
+            searchBox.style.display = 'none';
+            if (menu) menu.style.display = 'none';
+
+            // 2. 顯示右上角的單獨放大鏡按鈕
+            openBtn.style.display = 'flex';
+        }
+
+        // 執行「打開搜尋框」：放大鏡消失，還原原本的搜尋框
+        function openSearchBox() {
+            const searchBox = document.getElementById('search-box');
+            const openBtn = document.getElementById('toggle-search-open');
+
+            // 1. 隱藏右上角的放大鏡按鈕
+            openBtn.style.display = 'none';
+
+            // 2. 還原搜尋框的顯示（根據原本 RWD 佈局，使用 flex）
+            searchBox.style.display = 'flex';
+        }
     </script>
 </body>
 </html>
