@@ -1,4 +1,5 @@
 <?php
+require_once './funcs.php';
 header('Content-Type: application/json; charset=utf-8');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -23,6 +24,10 @@ try {
         ':address' => $data['address'] ?? '',
         ':embed'     => $data['embed'] ?? ''
     ]);
+
+    // 當 $stmt->execute() 成功後，取得剛剛產生的 ID
+    $newId = $pdo->lastInsertId();
+    writeLog($pdo, $newId, $data['name'], 'ADD');
 
     echo json_encode(["status" => "success", "message" => "新增成功"]);
 

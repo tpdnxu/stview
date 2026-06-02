@@ -1,4 +1,5 @@
 <?php
+require_once './funcs.php';
 header('Content-Type: application/json; charset=utf-8');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -18,6 +19,9 @@ try {
 
     $stmt = $pdo->prepare("DELETE FROM autoshops WHERE id = :id");
     $stmt->execute([':id' => $data['id']]);
+
+    // 在執行 DELETE 之前，先利用 ID 撈出該店家的名字 $shopName
+    writeLog($pdo, $data['id'], '', 'DELETE');
 
     echo json_encode(["status" => "success", "message" => "刪除成功"]);
 
