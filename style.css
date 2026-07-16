@@ -128,3 +128,31 @@ body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; font-family:
     transform: scale(1.05);
     transition: 0.2s;
 }
+
+/* 左下角版權聲明樣式 */
+.footer-copyright {
+    position: fixed;
+    bottom: 15px;         /* 距離底部 15 像素 */
+    left: 15px;           /* 距離左側 15 像素 */
+    font-size: 12px;       /* 字體大小（適中偏小） */
+    color: #666666;        /* 經典深灰色字體 */
+    opacity: 0.6;          /* 透明度 60%（帶點透明效果） */
+    font-family: Arial, sans-serif; /* 乾淨的英文字型 */
+    z-index: 999;          /* 確保圖層在最上層，不會被地圖或街景遮擋 */
+    pointer-events: none;  /* 讓滑鼠點擊可以穿透它，不影響底層地圖的操作 */
+    transition: opacity 0.3s ease; /* 滑鼠懸停時的漸變效果 */
+}
+
+/* 當滑鼠移上去時，稍微變清晰（優化小細節） */
+.footer-copyright:hover {
+    opacity: 0.9;
+}
+
+/* 📱 響應式調整：針對手機版（螢幕寬度小於 768px） */
+@media (max-width: 768px) {
+    .footer-copyright {
+        font-size: 10px;   /* 手機版字體再縮小一點點，更不佔空間 */
+        bottom: 10px;
+        left: 10px;
+    }
+}

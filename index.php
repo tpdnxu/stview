@@ -54,6 +54,9 @@
             </div>
         </div>
     </div>
+    <div class="footer-copyright">
+        © 2026 Designed by Samch. All rights reserved.
+    </div>    
     <script>
         // 確保 PHP 輸出的資料是乾淨的陣列
         const shops = <?php echo json_encode(array_values($shops)); ?>;
