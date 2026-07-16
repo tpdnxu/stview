@@ -6,9 +6,21 @@ body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; font-family:
 #search-wrapper {
     position: absolute;
     top: 25px;
-    right: 25px;
+    /* right: 6px; */
     z-index: 2000;
     width: 380px;
+
+    /* 置中核心程式碼 */
+    /* left: 50%; */
+    /* transform: translateX(-50%); */
+    
+    right: 20px;
+    left: auto;
+    transform: none;
+    
+    /* 手機版的寬度設定 */
+    width: 90%;         /* 讓它在手機畫面上佔 90% 寬度，避免貼邊 */
+    max-width: 400px;   /* 限制最大寬度，避免在大螢幕手機上過寬 */
 }
 
 /* 模擬搜尋框主體 */
